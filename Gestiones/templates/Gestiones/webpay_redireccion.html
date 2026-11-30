@@ -1,0 +1,20 @@
+{% extends 'Gestiones/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <h1 class="h3 fw-bold">Conectando con Webpay de pruebas</h1>
+                <p class="text-secondary">Serás redirigido al checkout seguro de Transbank. Esta integración no realiza cobros reales.</p>
+                <form id="formulario-webpay" method="POST" action="{{ webpay_url }}">
+                    <input type="hidden" name="token_ws" value="{{ token }}">
+                    <button type="submit" class="btn btn-primary">Continuar a Webpay</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById('formulario-webpay').submit();
+</script>
+{% endblock %}

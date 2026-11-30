@@ -11,7 +11,16 @@
                     {% for field in form %}
                     <div class="mb-3">
                         <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {% if field.name == 'password1' or field.name == 'password2' %}
+                        <div class="input-group">
+                            {{ field }}
+                            <button class="btn btn-outline-secondary toggle-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        {% else %}
                         {{ field }}
+                        {% endif %}
                         {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
                         {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
                     </div>

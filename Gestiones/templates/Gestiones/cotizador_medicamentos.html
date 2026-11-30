@@ -4,10 +4,13 @@
     <div class="col-lg-8">
         <div class="card shadow-sm border-0">
             <div class="card-header bg-success text-white">
-                <h5 class="mb-0"><i class="fa-solid fa-prescription-bottle-medical me-2"></i>Cotizador de Medicamentos</h5>
+                <h5 class="mb-0"><i class="fa-solid fa-prescription-bottle-medical me-2"></i>Dosis y costo de medicamentos</h5>
             </div>
             <div class="card-body p-4">
-                <p class="text-muted">Ingresa el volumen indicado por el veterinario. El costo se calcula proporcionalmente al contenido y precio del envase.</p>
+                <p class="text-muted">Ingresa el peso de la mascota. El cálculo usa la dosis en mg/kg y la concentración configuradas para el medicamento.</p>
+                <div class="alert alert-warning" role="note">
+                    El sistema solo calcula la dosis prescrita en el registro del medicamento; no recomienda tratamientos. Confirma la cantidad y su administración con el veterinario.
+                </div>
                 
                 <form method="POST" class="row g-3 mt-2">
                     {% csrf_token %}
@@ -21,37 +24,44 @@
                         <select name="medicamento" id="medicamento" class="form-select" required>
                             <option value="" selected disabled>Elija un medicamento...</option>
                             {% for m in medicamentos %}
-                            <option value="{{ m.id }}">{{ m.nombre }} ({{ m.volumen_ml }} ml, ${{ m.precio }})</option>
+                            <option value="{{ m.id }}">
+                                {{ m.nombre }} · {{ m.get_presentacion_display }} · {{ m.concentracion }}
+                                {% if m.presentacion == 'liquido' %}mg/ml{% else %}mg/comprimido{% endif %}
+                                · {{ m.dosis_recomendada }} mg/kg
+                            </option>
                             {% endfor %}
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label for="dosis_ml" class="form-label fw-bold">Cantidad indicada (ml)</label>
-                        <input type="number" min="0.01" step="0.01" name="dosis_ml" id="dosis_ml" class="form-control" placeholder="Ej. 2.5" required>
+                        <label for="peso_kg" class="form-label fw-bold">Peso de la mascota (kg)</label>
+                        <input type="number" min="0.01" step="0.01" name="peso_kg" id="peso_kg" class="form-control" placeholder="Ej. 5.2" required>
                     </div>
                     <div class="col-12 mt-4">
                         <button type="submit" class="btn btn-success w-100">
-                            <i class="fa-solid fa-calculator me-2"></i>Calcular costo
+                            <i class="fa-solid fa-calculator me-2"></i>Calcular dosis y costo
                         </button>
                     </div>
                 </form>
 
                 {% if resultado %}
                 <div class="alert alert-success mt-4 border-0 shadow-sm">
-                    <h5 class="alert-heading fw-bold"><i class="fa-solid fa-circle-check me-2"></i>Resultado de cotización</h5>
+                    <h5 class="alert-heading fw-bold"><i class="fa-solid fa-circle-check me-2"></i>Cantidad calculada</h5>
                     <hr>
                     <p class="mb-1"><strong>Medicamento:</strong> {{ resultado.nombre }}</p>
-                    <p class="mb-1"><strong>Cantidad indicada:</strong> {{ resultado.dosis_ml }} ml</p>
-                    <p class="mb-1"><strong>Contenido del envase:</strong> {{ resultado.volumen_ml }} ml</p>
-                    <p class="mb-1"><strong>Precio del envase:</strong> ${{ resultado.precio_envase }}</p>
-                    <p class="mb-1"><strong>Precio por ml:</strong> ${{ resultado.precio_ml }}</p>
+                    <p class="mb-1"><strong>Peso:</strong> {{ resultado.peso_kg }} kg</p>
+                    <p class="mb-1"><strong>Dosis configurada:</strong> {{ resultado.dosis_mg_kg }} mg/kg</p>
+                    <p class="mb-1"><strong>Cantidad de fármaco:</strong> {{ resultado.dosis_total_mg }} mg</p>
+                    <p class="mb-1"><strong>Concentración:</strong> {{ resultado.concentracion }} {{ resultado.concentracion_unidad }}</p>
                     <hr>
+                    <p class="small mb-1">Resultado matemático; no se ha redondeado a una medida administrable.</p>
+                    <h4 class="text-success fw-bold mb-3">{{ resultado.cantidad }} {{ resultado.unidad }}</h4>
                     <h4 class="text-success fw-bold mb-0">Costo Total: ${{ resultado.costo_total }}</h4>
                 </div>
+                {% include 'Gestiones/_pago_demo.html' with pago_titulo='Medicamentos' %}
                 {% endif %}
                 {% if not medicamentos %}
                 <div class="alert alert-info mt-4 mb-0" role="status">
-                    No hay medicamentos con contenido y precio registrados.
+                    No hay medicamentos configurados con dosis veterinaria, concentración y datos de envase para calcular.
                 </div>
                 {% endif %}
             </div>

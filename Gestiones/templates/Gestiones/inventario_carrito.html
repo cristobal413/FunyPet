@@ -126,31 +126,7 @@
                         <h4 class="fw-bold mb-0">Total:</h4>
                         <h4 class="fw-bold text-primary mb-0">${{ total_carrito }}</h4>
                     </div>
-                    <hr>
-                    <section aria-labelledby="titulo-pago">
-                        <h5 id="titulo-pago" class="fw-bold">Formulario de pago</h5>
-                        <p class="small text-muted">Demostración: no se solicitarán datos de tarjeta ni se realizará un cobro.</p>
-                        <form id="formulario-pago">
-                            <div class="mb-3">
-                                <label for="nombre-pagador" class="form-label">Nombre del pagador</label>
-                                <input type="text" id="nombre-pagador" class="form-control" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="metodo-pago" class="form-label">Método de pago</label>
-                                <select id="metodo-pago" class="form-select" required>
-                                    <option value="" selected disabled>Selecciona un método...</option>
-                                    <option value="debito">Tarjeta de débito </option>
-                                    <option value="credito">Tarjeta de crédito </option>
-                                    <option value="transferencia">Transferencia </option>
-                                    <option value="efectivo">Efectivo en la veterinaria</option>
-                                </select>
-                            </div>
-                            <button type="submit" class="btn btn-success w-100">Confirmar pago de demostración</button>
-                        </form>
-                        <div id="confirmacion-pago" class="alert alert-info mt-3 mb-0" role="status" aria-live="polite" hidden>
-                            Pago de demostración confirmado. No se realizó ningún cobro.
-                        </div>
-                    </section>
+                    {% include 'Gestiones/_pago_demo.html' with pago_titulo='Insumos' %}
                 {% else %}
                     <div class="text-center py-4 text-muted">
                         <i class="fa-solid fa-cart-arrow-down fa-2x mb-2"></i>
@@ -161,15 +137,4 @@
         </div>
     </div>
 </div>
-<script>
-    const formularioPago = document.getElementById('formulario-pago');
-    const confirmacionPago = document.getElementById('confirmacion-pago');
-
-    if (formularioPago && confirmacionPago) {
-        formularioPago.addEventListener('submit', function (event) {
-            event.preventDefault();
-            confirmacionPago.hidden = false;
-        });
-    }
-</script>
 {% endblock %}

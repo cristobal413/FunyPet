@@ -1,0 +1,28 @@
+{% extends 'Gestiones/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 text-center">
+                {% if estado == 'pagado' %}
+                <i class="fa-solid fa-circle-check fa-3x text-success mb-3" aria-hidden="true"></i>
+                <h1 class="h3 fw-bold">Pago aprobado en pruebas</h1>
+                {% elif estado == 'cancelado' %}
+                <i class="fa-solid fa-circle-xmark fa-3x text-warning mb-3" aria-hidden="true"></i>
+                <h1 class="h3 fw-bold">Pago cancelado</h1>
+                {% else %}
+                <i class="fa-solid fa-triangle-exclamation fa-3x text-danger mb-3" aria-hidden="true"></i>
+                <h1 class="h3 fw-bold">No se pudo completar el pago</h1>
+                {% endif %}
+                <p class="text-secondary">{{ mensaje }}</p>
+                {% if registro %}
+                <p class="mb-3"><strong>Total:</strong> ${{ registro.total }} · <strong>Estado:</strong> {{ registro.get_estado_pago_display }}</p>
+                {% endif %}
+                <p class="small text-muted">Ambiente de integración: no se realizó ningún cobro real.</p>
+                <a class="btn btn-primary" href="{% url 'historial_cliente' %}">Ver mi historial</a>
+                <a class="btn btn-outline-secondary" href="{% url 'index' %}">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

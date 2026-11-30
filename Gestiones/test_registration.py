@@ -6,6 +6,19 @@ from .models import Producto
 
 
 class RegistroClienteTests(TestCase):
+    def test_formularios_de_acceso_muestran_boton_para_ver_contrasena(self):
+        registro = self.client.get('/accounts/registro/')
+        acceso = self.client.get('/accounts/login/')
+
+        self.assertEqual(
+            registro.content.count(b'class="btn btn-outline-secondary toggle-password"'),
+            2,
+        )
+        self.assertEqual(
+            acceso.content.count(b'class="btn btn-outline-secondary toggle-password"'),
+            1,
+        )
+
     def test_cliente_crea_cuenta_con_su_contrasena_y_inicia_sesion(self):
         producto = Producto.objects.create(
             nombre='Alimento',
@@ -40,14 +53,16 @@ class RegistroClienteTests(TestCase):
         self.assertIn('password2', response.context['form'].errors)
         self.assertEqual(get_user_model().objects.count(), 0)
 
-    def test_nombre_corto_sin_simbolos_es_valido(self):
+    def test_nombre_de_cliente_con_espacio_es_valido(self):
         form = RegistroClienteForm(data={
-            'username': 'Ana',
+            'username': 'Ana Perez',
             'password1': 'Mascotas2026Segura',
             'password2': 'Mascotas2026Segura',
         })
 
         self.assertTrue(form.is_valid(), form.errors)
+        usuario = form.save()
+        self.assertEqual(usuario.username, 'Ana Perez')
 
     def test_contrasena_numerica_de_seis_caracteres_es_valida(self):
         form = RegistroClienteForm(data={

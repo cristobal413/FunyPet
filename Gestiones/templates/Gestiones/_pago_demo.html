@@ -1,0 +1,11 @@
+<section class="border-top mt-4 pt-3" aria-labelledby="titulo-pago-demo">
+    <h5 id="titulo-pago-demo" class="fw-bold">Pagar con Webpay · {{ pago_titulo }}</h5>
+    <p class="small text-muted">Webpay abrirá su checkout de pruebas, donde podrás elegir débito o crédito. No se realizará un cobro real.</p>
+    <form method="POST" action="{% url 'webpay_iniciar' %}">
+        {% csrf_token %}
+        <input type="hidden" name="registro_id" value="{{ registro_pago.pk }}">
+        <button type="submit" class="btn btn-success w-100">
+            <i class="fa-solid fa-lock me-2" aria-hidden="true"></i>Continuar a Webpay
+        </button>
+    </form>
+</section>

@@ -140,6 +140,7 @@
                     <div class="alert alert-success mt-4 mb-0" role="status">
                         La cita de peluquería se guardó correctamente.
                     </div>
+                    {% include 'Gestiones/_pago_demo.html' with pago_titulo='Peluquería' %}
                     {% else %}
                     <div class="mt-4 p-4 rounded-4 border">
                         <h3 class="h5 fw-bold mb-3">Guardar una cita</h3>

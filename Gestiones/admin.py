@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import CitaPeluqueria, Medicamento, Producto, ServicioPeluqueria, TipoMascota
+from .models import CitaPeluqueria, Medicamento, Producto, RegistroCliente, ServicioPeluqueria, TipoMascota
 
 
 @admin.register(Producto)
@@ -19,8 +19,16 @@ class TipoMascotaAdmin(admin.ModelAdmin):
 
 @admin.register(Medicamento)
 class MedicamentoAdmin(admin.ModelAdmin):
-    fields = ("nombre", "volumen_ml", "precio")
-    list_display = ("nombre", "volumen_ml", "precio")
+    fields = (
+        "nombre",
+        "presentacion",
+        "concentracion",
+        "dosis_recomendada",
+        "volumen_ml",
+        "unidades_envase",
+        "precio",
+    )
+    list_display = ("nombre", "presentacion", "concentracion", "dosis_recomendada", "precio")
     search_fields = ("nombre",)
     ordering = ("nombre",)
 
@@ -40,3 +48,27 @@ class CitaPeluqueriaAdmin(admin.ModelAdmin):
     ordering = ("fecha", "hora")
     filter_horizontal = ("servicios",)
     readonly_fields = ("creada_en",)
+
+
+@admin.register(RegistroCliente)
+class RegistroClienteAdmin(admin.ModelAdmin):
+    list_display = ("nombre_cliente", "categoria", "total", "estado_pago", "creado_en")
+    list_filter = ("categoria", "creado_en")
+    search_fields = ("nombre_cliente", "usuario__username")
+    exclude = ("token_webpay", "sesion_webpay")
+    readonly_fields = (
+        "usuario",
+        "session_key",
+        "nombre_cliente",
+        "categoria",
+        "detalle",
+        "total",
+        "estado_pago",
+        "orden_webpay",
+        "token_webpay",
+        "sesion_webpay",
+        "creado_en",
+    )
+
+    def has_add_permission(self, request):
+        return False
